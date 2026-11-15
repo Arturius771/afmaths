@@ -292,18 +292,6 @@ def normalise_name(name: str) -> str:
     return "_".join(name.strip().lower().replace("-", " ").split())
 
 
-def parse_horizons_target(
-    value: str | HorizonsCommandTarget,
-) -> HorizonsCommandTarget:
-    """Resolve a CLI target name without re-parsing an enum default."""
-    if isinstance(value, HorizonsCommandTarget):
-        return value
-    try:
-        return HorizonsCommandTarget[value.upper()]
-    except KeyError as error:
-        raise argparse.ArgumentTypeError(f"Unknown Horizons target: {value}") from error
-
-
 STATIC_VISUALISATIONS: dict[str, Callable[[], go.Figure]] = {
     "collision_detection": build_collision_detection_figure,
     "hohmann_tradeoff": build_hohmann_tradeoff_figure,
@@ -916,6 +904,12 @@ def parse_args() -> argparse.Namespace:
         type=Path,
         help=("Optional control-room dashboard HTML output path."),
     )
+    # TODO: wire Gravitational parameter for the central body
+    plot_group.add_argument(
+        "--gravitational-parameter",
+        type=float,
+        help=("Gravitational parameter for the central body."),
+    )
     return parser.parse_args()
 
 
@@ -1156,7 +1150,9 @@ def build_control_room_figures(
     plot_points: int | None = None,
     lines: bool = False,
     show_orbit_markers: bool = True,
-    central_body: HorizonsCommandTarget = HorizonsCommandTarget.EARTH,
+    central_body: (
+        HorizonsCommandTarget | PlotOriginConfig
+    ) = HorizonsCommandTarget.EARTH,
     horizons_bodies: list[HorizonsCommandTarget] | None = None,
     include_default_system_bodies: bool = True,
     inertial_reference_frame: Literal["ICRF", "GCRF"] = "GCRF",
