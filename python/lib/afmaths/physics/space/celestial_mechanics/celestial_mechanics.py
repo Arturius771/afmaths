@@ -41,14 +41,12 @@ from afmaths.constants import (
     TWO_PI,
 )
 from afmaths.geometry.geometry import (
-    angle_between_vectors,
     eccentricity_factor_minus,
     eccentricity_factor_plus,
     euclidian_distance_3d,
     normalise_angle,
     semi_latus_rectum,
 )
-from afmaths.numerical_analysis import root_solver
 from afmaths.operation import (
     CUBE,
     DOUBLE,
@@ -57,7 +55,6 @@ from afmaths.operation import (
     add,
     divide_by,
     multiply,
-    secant_iteration,
     square_root,
     subtract,
 )
@@ -193,71 +190,6 @@ def distance_between_positions(pos1: PositionVector, pos2: PositionVector) -> Di
         coordinate3d_from_vector(vector3d_from_position(pos1)),
         coordinate3d_from_vector(vector3d_from_position(pos2)),
     )
-
-
-def orbit_determination_from_two_positions(
-    position1: PositionVector,
-    position2: PositionVector,
-    time_interval: Second,
-    gravitational_parameter: GravitationalParameter = EARTH_MU,
-) -> OrbitalElements:
-    """Determines the orbital elements from two position vectors and the time interval between them."""
-    # From Satellite Orbits by Oliver Montenbruck and Eberhard Gill - Chapter 2: Orbit Determination
-    position_angle = angle_between_vectors(
-        vector3d_from_position(position1), vector3d_from_position(position2)
-    )
-
-    distance1 = vector_magnitude_3d(vector3d_from_position(position1))
-    distance2 = vector_magnitude_3d(vector3d_from_position(position2))
-
-    area_sector_triangle = HALF(
-        multiply(distance1)(distance2)(math.sin(float(position_angle)))
-    )
-
-    normalised_time_interval = multiply(square_root(gravitational_parameter))(
-        time_interval
-    )
-
-    denominator = square_root(
-        2
-        * (
-            distance1 * distance2
-            + dot_product_3d(
-                vector3d_from_position(position1), vector3d_from_position(position2)
-            )
-        )
-    )
-
-    m = normalised_time_interval**2 / denominator**3
-
-    l = (distance1 + distance2) / (2 * denominator) - 1 / 2
-
-    def W(w):
-        """Auxiliary function used in the root function for orbit determination. It represents a series expansion used to approximate the solution."""
-        return (4 / 3) + (4 + 6) / (3 + 5) * w + (4 + 6 + 8) / (3 + 5 + 7) * w**2
-
-    def root_function(x):
-        """Root function used in the orbit determination process."""
-        return 1 - x + (m / x**2) * W(m / x**2 - l)
-
-    n_0 = 12 / 22 + 10 / 22 * square_root(1 + (44 / 9) * (m / (l + 5 / 6)))
-
-    n_1 = n_0 + 0.1
-
-    estimates, _ = root_solver(
-        iteration_function=lambda estimates: secant_iteration(
-            estimates=estimates,
-            root_function=root_function,
-        ),
-        initial_guess=(n_0, n_1),
-        difference_function=lambda next_state, current_state: (
-            next_state[1] - current_state[1]
-        ),
-    )
-
-    ratio = estimates[1]
-
-    # TODO finish
 
 
 # region Orbital Plane
