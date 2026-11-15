@@ -77,6 +77,8 @@ EARTH_RADIUS_KM = Distance(Scalar(6378.0))  # km
 EARTH_ANGULAR_VELOCITY = Radians(Scalar(multiply(exponentiate(negate(5))(10))(7.29115)))
 SUN_MASS = Mass(Scalar(1.98847e30))  # kg
 EARTH_MASS = Mass(Scalar(5.972e24))  # kg
+ONE_SECOND = Second(Scalar(1))
+ZERO_SECONDS = Second(Scalar(0))
 
 # region Gravitational Parameters
 EARTH_MU_KM_CUBED = GravitationalParameter(Scalar(398_600.4418))  # km^3 / s^2

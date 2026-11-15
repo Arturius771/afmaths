@@ -41,7 +41,7 @@ def barycenter(mass1: Mass, mass2: Mass, distance: Distance) -> Distance:
     return divide_by(add(mass1)(mass2))(multiply(mass2)(distance))
 
 
-def solve_for_equilibrium(
+def solve_for_gravitational_equilibrium(
     mu: float,
     initial_guess: float = 0.5,
     tolerance: float = 1e-6,
@@ -181,7 +181,7 @@ def lagrange_1(m1: Mass, m2: Mass, r: Distance) -> Coordinate2D:
     initial_guess = 1 - mu - (mu / 3) ** (1 / 3)
 
     return Coordinate2D(
-        distance(solve_for_equilibrium(mu, initial_guess)),
+        distance(solve_for_gravitational_equilibrium(mu, initial_guess)),
         0,
     )
 
@@ -196,7 +196,7 @@ def lagrange_2(m1: Mass, m2: Mass, r: Distance) -> Coordinate2D:
     initial_guess = 1 - mu + (mu / 3) ** (1 / 3)
 
     return Coordinate2D(
-        distance(solve_for_equilibrium(mu, initial_guess)),
+        distance(solve_for_gravitational_equilibrium(mu, initial_guess)),
         0,
     )
 
@@ -211,7 +211,7 @@ def lagrange_3(m1: Mass, m2: Mass, r: Distance) -> Coordinate2D:
     initial_guess = -1 - 5 * mu / 12
 
     return Coordinate2D(
-        distance(solve_for_equilibrium(mu, initial_guess)),
+        distance(solve_for_gravitational_equilibrium(mu, initial_guess)),
         0,
     )
 

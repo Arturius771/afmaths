@@ -18,7 +18,7 @@ from astronomy_types import (
 )
 from plotly.basedatatypes import BaseTraceType
 
-from afmaths.constants import EARTH_MU, EARTH_RADIUS, TWO_PI
+from afmaths.constants import EARTH_MU, EARTH_RADIUS, TWO_PI, ZERO_SECONDS
 from afmaths.operation import interval_points
 from afmaths.physics.space.astronomy.time_functions import (
     julian_date_delta,
@@ -298,7 +298,7 @@ def add_orbiting_body_to_traces(
 
     model_current_state = state_vector_at_time(
         orbital_elements,
-        Second(Scalar(0)),
+        ZERO_SECONDS,
         settings.gravitational_parameter,
     )
 

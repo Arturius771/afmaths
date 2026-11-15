@@ -15,6 +15,8 @@ from astronomy_types import (
 
 from afmaths.constants import (
     EARTH_MU,
+    ONE_SECOND,
+    ZERO_SECONDS,
 )
 from afmaths.operation import (
     SQUARE,
@@ -56,7 +58,7 @@ def position_vectors_for_period(
     orbital_elements: OrbitalElements,
     number_of_orbits: int = 1,
     mu: GravitationalParameter = EARTH_MU,
-    time_step: Second = Second(Scalar(1)),
+    time_step: Second = ONE_SECOND,
 ) -> list[PositionVector]:
     """Calculates the position vectors of an orbit over one orbital period."""
     period = orbital_period(orbital_elements.semi_major_axis, mu) * number_of_orbits
@@ -68,7 +70,7 @@ def velocity_vectors_for_period(
     orbital_elements: OrbitalElements,
     number_of_orbits: int = 1,
     mu: GravitationalParameter = EARTH_MU,
-    time_step: Second = Second(Scalar(1)),
+    time_step: Second = ONE_SECOND,
 ) -> list[VelocityVector]:
     """Calculates the velocity vectors of an orbit over one orbital period."""
     period = orbital_period(orbital_elements.semi_major_axis, mu) * number_of_orbits
@@ -78,7 +80,7 @@ def velocity_vectors_for_period(
 
 def position_vector_at_time(
     orbital_elements: OrbitalElements,
-    time_offset: Second = Second(Scalar(0)),
+    time_offset: Second = ZERO_SECONDS,
     mu: GravitationalParameter = EARTH_MU,
 ) -> PositionVector:
     """Calculates the position vector of an orbit from the orbital elements at a given time offset from the current position in the orbit."""
@@ -128,7 +130,7 @@ def perifocal_position_at_apoapsis(
 
 def velocity_vector_at_time(
     orbital_elements: OrbitalElements,
-    time_offset_s: Second = Second(Scalar(0)),
+    time_offset_s: Second = ZERO_SECONDS,
     gravitational_parameter: GravitationalParameter = EARTH_MU,
 ) -> VelocityVector:
     """Calculates the velocity vector of an orbit from the orbital elements at a given time offset from the current position in the orbit."""
@@ -189,7 +191,7 @@ def state_vector_from_orbital_elements(
 
 def state_vector_at_time(
     orbital_elements: OrbitalElements,
-    time_offset: Second = Second(Scalar(0)),
+    time_offset: Second = ZERO_SECONDS,
     mu: GravitationalParameter = EARTH_MU,
 ) -> StateVector:
     """Calculates the state vectors (position and velocity) of an orbit from the orbital elements at a given time offset from the current position in the orbit."""

@@ -16,7 +16,7 @@ from astronomy_types import (
     Second,
 )
 
-from afmaths.constants import EARTH_MU
+from afmaths.constants import EARTH_MU, ZERO_SECONDS
 from afmaths.geometry.geometry import circle_bounding_box
 from afmaths.physics.space.astronomy.time_functions import (
     julian_date_delta,
@@ -372,7 +372,7 @@ def visualisation_2d_ground_track_current_position(
 
     current_state = state_vector_at_time(
         elements,
-        Second(Scalar(0)),
+        ZERO_SECONDS,
         EARTH_MU,
     )
 

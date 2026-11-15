@@ -21,7 +21,7 @@ from astronomy_types import (
     Velocity,
 )
 
-from afmaths.constants import EARTH_MU, EARTH_RADIUS, TWO_PI
+from afmaths.constants import EARTH_MU, EARTH_RADIUS, TWO_PI, ZERO_SECONDS
 from afmaths.geometry.geometry import circle_bounding_box, semi_minor_axis
 from afmaths.geometry.transformations import translate_ellipse
 from afmaths.physics.space.celestial_mechanics.celestial_mechanics import (
@@ -572,7 +572,7 @@ def build_hohmann_transfer_2d_perifocal_figure(
             E=transfer_burn_eccentric_anomaly,
             delta_v=delta_v[1],
             direction=direction,
-            time=Second(Scalar(0)),
+            time=ZERO_SECONDS,
         ),
     )
 

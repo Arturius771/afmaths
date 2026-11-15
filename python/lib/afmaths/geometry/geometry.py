@@ -12,6 +12,7 @@ from astronomy_types import (
     SemiLatusRectum,
     SemiMajorAxis,
     SemiMinorAxis,
+    Vector3D,
 )
 
 from afmaths.afmath_types import Area
@@ -32,6 +33,7 @@ from afmaths.physics.space.type_conversion_helpers import (
     make_radians,
     make_vector2d,
 )
+from afmaths.tensors import dot_product_3d, vector_magnitude_3d
 
 
 def euclid(m: int, n: int) -> int:
@@ -306,6 +308,18 @@ def generate_angles_on_circle(resolution: int) -> list[Radians]:
 
 # endregion
 
+# region Angles
+
+
+def angle_between_vectors(v1: Vector3D, v2: Vector3D) -> Radians:
+    """Calculate the angle between two 3D vectors."""
+    dot = dot_product_3d(v1, v2)
+    mag_v1 = vector_magnitude_3d(v1)
+    mag_v2 = vector_magnitude_3d(v2)
+    return Radians(Scalar(math.acos(divide_by(multiply(mag_v1)(mag_v2))(dot))))
+
+
+# endregion
 
 # region Areas
 

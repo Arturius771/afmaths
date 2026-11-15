@@ -312,3 +312,42 @@ def unique_groups(n: int, group_size: int) -> int:
     return divide_by(
         multiply(factorial(group_size))(factorial(subtract(group_size)(n)))
     )(factorial(n))
+
+
+def secant_method(
+    current_estimate: float,
+    previous_estimate: float,
+    auxiliary_function_current: float,
+    auxiliary_function_previous: float,
+) -> float:
+    """Calculates the next estimate using the secant method.
+
+    The secant method approximates the derivative using the slope
+    between two previous points on the function.
+
+    Unlike Newton-Raphson, it does not require an analytical derivative.
+    """
+
+    slope = divide_by(
+        subtract(auxiliary_function_previous)(auxiliary_function_current)
+    )(subtract(previous_estimate)(current_estimate))
+
+    correction = divide_by(slope)(auxiliary_function_current)
+
+    return subtract(correction)(current_estimate)
+
+
+def secant_iteration(
+    estimates: tuple[float, float],
+    root_function: Callable,
+) -> tuple[float, float]:
+    previous_estimate, current_estimate = estimates
+
+    next_estimate = secant_method(
+        current_estimate=current_estimate,
+        previous_estimate=previous_estimate,
+        auxiliary_function_current=root_function(current_estimate),
+        auxiliary_function_previous=root_function(previous_estimate),
+    )
+
+    return current_estimate, next_estimate

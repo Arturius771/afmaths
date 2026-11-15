@@ -19,6 +19,7 @@ from astronomy_types import (
 from afmaths.constants import (
     EARTH_MU,
     SECONDS_PER_DAY,
+    ZERO_SECONDS,
 )
 from afmaths.operation import (
     negate,
@@ -84,7 +85,7 @@ def geographic_coordinates_for_orbit(
     duration = Second(Scalar(period * orbit_count))
 
     elapsed_times = second_intervals_for_orbits(
-        Second(Scalar(0)),
+        ZERO_SECONDS,
         duration,
         number_of_points,
         time_interval,

@@ -533,7 +533,7 @@ from astronomy_types import (
 )
 
 from afmaths.afmath_types import Mass
-from afmaths.constants import MOON_ELEMENTS
+from afmaths.constants import MOON_ELEMENTS, ZERO_SECONDS
 from afmaths.geometry.geometry import euclidian_distance, generate_angles_on_circle
 from afmaths.physics.kinematics import position_displacement
 from afmaths.physics.space.celestial_mechanics.celestial_mechanics import (
@@ -657,7 +657,7 @@ def _initial_body_coordinates(
 
     eccentric_anomaly = eccentric_anomaly_at_time(
         body.elements,
-        Second(Scalar(0)),
+        ZERO_SECONDS,
         mu,
     )
 

@@ -23,7 +23,7 @@ from afmaths.physics.space.celestial_mechanics.celestial_mechanics import (
 from afmaths.physics.space.celestial_mechanics.gravitation import (
     lagrange_points,
     planetary_sphere_of_influence_approximation,
-    solve_for_equilibrium,
+    solve_for_gravitational_equilibrium,
 )
 from afmaths.physics.space.celestial_mechanics.orbital_elements import (
     eccentric_anomaly_from_true_anomaly,
@@ -504,19 +504,19 @@ class CelestialMechanicsTestMethods(unittest.TestCase):
         mu = GravitationalParameter(Scalar(0.5))
 
         self.assertAlmostEqual(
-            solve_for_equilibrium(mu, initial_guess=0.0),
+            solve_for_gravitational_equilibrium(mu, initial_guess=0.0),
             0.0,
             places=6,
         )
 
         self.assertAlmostEqual(
-            solve_for_equilibrium(mu, initial_guess=1.0),
+            solve_for_gravitational_equilibrium(mu, initial_guess=1.0),
             1.19840614455492,
             places=6,
         )
 
         self.assertAlmostEqual(
-            solve_for_equilibrium(mu, initial_guess=-1.0),
+            solve_for_gravitational_equilibrium(mu, initial_guess=-1.0),
             -1.19840614455492,
             places=6,
         )
