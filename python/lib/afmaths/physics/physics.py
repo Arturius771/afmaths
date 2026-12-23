@@ -101,11 +101,6 @@ def net_acceleration(
     return subtract(constant_resistance)(divide_by(mass)(pushing))
 
 
-def refractive_index(angle_of_incidence_1: float, angle_of_incedence_2: float):
-    """Find the refractive index of a material by rearranging Snell's law and measuring the change of angle in and out of the material."""
-    return divide_by(math.sin(angle_of_incedence_2))(math.sin(angle_of_incidence_1))
-
-
 def diameter_of_distant_object(
     distance: float, angular_diameter_degrees: float
 ) -> float:
