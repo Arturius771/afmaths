@@ -162,7 +162,7 @@ def orbit_gravitational_force(
     velocity: Velocity, radius: Distance, mass: Mass
 ) -> Force:
     """Calculates the gravitational force of an orbiting object."""
-    return centripetal_force(centripetal_acceleration(velocity, radius), mass)
+    return centripetal_force(mass, centripetal_acceleration(velocity, radius))
 
 
 def swept_area_of_ellipse(

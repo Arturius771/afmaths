@@ -116,7 +116,7 @@ def centripetal_acceleration(velocity: Velocity, radius: Distance) -> Accelerati
     return divide_by(radius)(SQUARE(velocity))
 
 
-def centripetal_force(acceleration: Acceleration, mass: Mass) -> Force:
+def centripetal_force(mass: Mass, acceleration: Acceleration) -> Force:
     """Calculates the centripetal force required to keep an object moving in a circular path."""
     return force(mass, acceleration)
 
