@@ -489,6 +489,7 @@ def eccentric_anomaly_at_time(
     time_seconds: Second,
     g: GravitationalParameter = EARTH_MU,
 ) -> EccentricAnomaly:
+    """Calculates the eccentric anomaly of an orbit at a specific time given the orbital elements and gravitational parameter."""
 
     initial_mean_anomaly = kepler_equation(
         eccentric_anomaly_from_true_anomaly(

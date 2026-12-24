@@ -42,7 +42,7 @@ def list_median(number_list: list[float]) -> float:
 def quartiles(number_list: list[float]) -> tuple[float, float, float]:
     """Calculates the quartiles of a list of numbers"""
     number_list = sorted(number_list)
-    q1_index = int(math.ceil(list_length(number_list) * 0.25))
+    q1_index = math.ceil(list_length(number_list) * 0.25)
     q1_result = number_list[q1_index - 1]
     number_list[0 : list_length(number_list) // 2]
     q3_result = list_median(number_list)

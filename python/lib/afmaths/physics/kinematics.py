@@ -66,8 +66,8 @@ def displacement_vector(
 
 
 def velocity_time_displacement_flat(
-    flat_component_start: Coordinate2D = Coordinate2D(0, 0),
-    flat_component_end: Coordinate2D = Coordinate2D(0, 0),
+    flat_component_start: Coordinate2D,
+    flat_component_end: Coordinate2D,
 ) -> Displacement:
     return Displacement(
         Scalar(

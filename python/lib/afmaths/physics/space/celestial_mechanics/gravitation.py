@@ -73,7 +73,7 @@ def solve_for_gravitational_equilibrium(
 
 
 def gravitational_parameter(
-    mass1: Mass, mass2: Mass = Mass(0)
+    mass1: Mass, mass2: Mass | None = None
 ) -> GravitationalParameter:
     """
     Calculates the graviational parameter (Mu) of two objects in m^3/s^2
@@ -85,6 +85,9 @@ def gravitational_parameter(
     :return: Mu = G * (mass1 + mass2)
     :rtype: Mass
     """
+    if mass2 is None:
+        mass2 = Mass(0)
+
     return multiply(GRAVITATIONAL_CONSTANT)(add(mass1)(mass2))
 
 

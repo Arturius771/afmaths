@@ -341,6 +341,7 @@ def secant_iteration(
     estimates: tuple[float, float],
     root_function: Callable,
 ) -> tuple[float, float]:
+    """Performs one iteration of the secant method for root finding."""
     previous_estimate, current_estimate = estimates
 
     next_estimate = secant_method(
