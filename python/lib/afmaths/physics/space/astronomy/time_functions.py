@@ -587,6 +587,16 @@ def greenwich_full_date_from_julian_date(jd: JulianDate) -> FullDate:
     return FullDate(date, time)
 
 
+def pretty_print_time(time: Time) -> str:
+    """Returns a human-readable string representation of a Time."""
+    return f"{time.hour}:{time.minute}:{time.second:.2f}"
+
+
+def pretty_print_date(date: Date) -> str:
+    """Returns a human-readable string representation of a Date."""
+    return f"{date.year}-{date.month}-{math.floor(float(date.day))}"
+
+
 def pretty_print_full_date(
     fd: FullDate,
     timesystem: str = "UTC",
@@ -595,8 +605,23 @@ def pretty_print_full_date(
     """Returns a human-readable string representation of a FullDate."""
     suffix = f" {timesystem}" if show_timesystem else ""
 
-    return (
-        f"{fd.date.year}-{fd.date.month}-{math.floor(float(fd.date.day))} "
-        f"{fd.time.hour}:{fd.time.minute}:{fd.time.second:.2f}"
-        f"{suffix}"
+    return f"{pretty_print_date(fd.date)} " f"{pretty_print_time(fd.time)}" f"{suffix}"
+
+
+def countdown(current_time: FullDate, target_time: FullDate) -> str:
+    """Calculates the countdown from the current time to a target time."""
+    current_jd = julian_date_from_full_Date(current_time)
+    target_jd = julian_date_from_full_Date(target_time)
+
+    delta_seconds = float(
+        seconds_from_julian_date_delta(julian_date_delta(current_jd, target_jd))
     )
+
+    if delta_seconds < 0:
+        return "Target time has already passed."
+
+    hours = int(delta_seconds // SECONDS_PER_HOUR)
+    minutes = int((delta_seconds % SECONDS_PER_HOUR) // SECONDS_PER_MINUTE)
+    seconds = int(delta_seconds % SECONDS_PER_MINUTE)
+
+    return f"{hours}h {minutes}m {seconds}s"
