@@ -1,7 +1,11 @@
 from astronomy_types import Distance
 
 from afmaths.afmath_types import Area
-from afmaths.constants import PLANCK_CONSTANT, STEFAN_BOLTZMANN_CONSTANT
+from afmaths.constants import (
+    PLANCK_CONSTANT,
+    SPEED_OF_LIGHT_METRES_PER_SECONDS,
+    STEFAN_BOLTZMANN_CONSTANT,
+)
 from afmaths.operation import SQUARE, divide_by, exponentiate, multiply
 from afmaths.physics.physics import inverse_square_law
 
@@ -28,8 +32,9 @@ def radiowave_received_power_difference_by_distance(
 ) -> float:
     """Calculates the difference in received power between two distances"""
     # https://www.youtube.com/watch?v=BF73QaY1aEg
-    cross_multiply = multiply(power_in_watts_at_distance1)(SQUARE(distance1))
-    return divide_by(SQUARE(distance2))(cross_multiply)
+    return divide_by(SQUARE(distance2))(
+        multiply(power_in_watts_at_distance1)(SQUARE(distance1))
+    )
 
 
 def photon_energy_from_wavelength(wavelength_in_micrometer: float) -> float:
@@ -51,3 +56,8 @@ def stefan_boltzmann_law(
             multiply(surface_area)(exponentiate(4)(temperature))
         )
     )
+
+
+def antenna_length_from_frequency(frequency_in_hertz: float) -> float:
+    """Returns the wavelength of an antenna in meters"""
+    return divide_by(frequency_in_hertz)(SPEED_OF_LIGHT_METRES_PER_SECONDS)
